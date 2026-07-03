@@ -1,0 +1,93 @@
+/** Line chart — supports multiple value series */
+import { useEffect, useRef } from 'react'
+import * as echarts from 'echarts'
+import type { ColumnDef, ChartMapping } from '../types'
+
+interface LineChartProps {
+  data: Record<string, unknown>[]
+  columns: ColumnDef[]
+  mapping: ChartMapping
+}
+
+export function LineChart({ data, columns, mapping }: LineChartProps) {
+  const chartRef = useRef<HTMLDivElement>(null)
+  const instanceRef = useRef<echarts.ECharts | null>(null)
+
+  useEffect(() => {
+    if (!chartRef.current) return
+    if (!instanceRef.current) {
+      instanceRef.current = echarts.init(chartRef.current, undefined, { renderer: 'canvas' })
+    }
+    const chart = instanceRef.current
+
+    const catKey = mapping.category ?? columns[0]?.accessorKey
+    const values = mapping.values ?? [columns[1]?.accessorKey].filter(Boolean)
+    const categories = data.map((r) => String(r[catKey ?? ''] ?? ''))
+
+    const mainSeries = values.map((key) => ({
+      type: 'line' as const,
+      name: columns.find((c) => c.accessorKey === key)?.header ?? key,
+      data: data.map((r) => Number(r[key] ?? 0)),
+      smooth: true,
+      symbol: 'none',
+      yAxisIndex: 0,
+    }))
+
+    const secondaryValues = mapping.secondaryAxis?.values ?? []
+    const secondarySeries = secondaryValues.map((key) => ({
+      type: 'line' as const,
+      name: columns.find((c) => c.accessorKey === key)?.header ?? key,
+      data: data.map((r) => Number(r[key] ?? 0)),
+      smooth: true,
+      symbol: 'none',
+      yAxisIndex: 1,
+      lineStyle: { type: 'dashed' as const },
+    }))
+
+    chart.setOption({
+      backgroundColor: 'transparent',
+      tooltip: { trigger: 'axis' },
+      legend: {
+        bottom: 0,
+        textStyle: { fontSize: 10 },
+        type: 'scroll',
+      },
+      grid: { left: '8%', right: '8%', top: '8%', bottom: '24%' },
+      xAxis: {
+        type: 'category',
+        data: categories,
+        axisLabel: { fontSize: 10, rotate: 30 },
+        axisLine: { lineStyle: { color: '#888' } },
+      },
+      yAxis: [
+        {
+          type: 'value',
+          scale: true,
+          splitLine: { lineStyle: { type: 'dashed', color: '#ccc' } },
+          axisLabel: { fontSize: 10 },
+        },
+        ...(secondaryValues.length > 0
+          ? [
+              {
+                type: 'value' as const,
+                scale: true,
+                splitLine: { show: false },
+                axisLabel: { fontSize: 10 },
+              },
+            ]
+          : []),
+      ],
+      series: [...mainSeries, ...secondarySeries],
+    })
+
+    const handleResize = () => chart.resize()
+    window.addEventListener('resize', handleResize)
+    return () => {
+      window.removeEventListener('resize', handleResize)
+      chart.dispose()
+      instanceRef.current = null
+    }
+  }, [data, columns, mapping])
+
+  return <div ref={chartRef} className="h-[400px] w-full" />
+}

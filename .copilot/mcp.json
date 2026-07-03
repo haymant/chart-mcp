@@ -1,0 +1,8 @@
+{
+	"apps": {
+		"mcp-app": {
+			"url": "https://create-modern-mcp-app.vercel.app/api/mcp/mcp"
+		}
+	},
+	"inputs": []
+}

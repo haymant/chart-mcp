@@ -23,11 +23,11 @@ export default async function Home() {
               aria-hidden="true"
             />
             <h1 className="text-sm font-semibold tracking-tight">
-              Hello World MCP App
+              Chart MCP App
             </h1>
           </div>
           <Badge variant="outline" className="font-mono text-[10px]">
-            MCP Apps · Next.js
+            MCP Apps · Next.js · v2.0
           </Badge>
         </div>
       </header>
@@ -59,6 +59,46 @@ export default async function Home() {
           </div>
         </section>
 
+        <section
+          aria-labelledby="chart-preview-heading"
+          className="flex flex-col gap-4"
+        >
+          <div className="flex flex-col gap-1">
+            <h2
+              id="chart-preview-heading"
+              className="text-lg font-semibold tracking-tight"
+            >
+              Chart card preview
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              The{" "}
+              <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
+                show-chart-card
+              </code>{" "}
+              tool accepts structured column definitions and row data, rendering
+              a TanStack Table (default) or ECharts visualizations (candlestick,
+              line, bar, pie, histogram, heatmap). Compatible with yf-mcp output
+              schemas.
+            </p>
+          </div>
+          <div className="rounded-xl border border-dashed border-border bg-muted/30 p-6">
+            <div className="flex flex-wrap gap-3">
+              <Badge variant="secondary">TanStack Table</Badge>
+              <Badge variant="secondary">ECharts</Badge>
+              <Badge variant="secondary">Candlestick</Badge>
+              <Badge variant="secondary">Line / Bar / Pie</Badge>
+              <Badge variant="secondary">Histogram / Heatmap</Badge>
+              <Badge variant="secondary">Filter expressions</Badge>
+              <Badge variant="secondary">Secondary axis</Badge>
+            </div>
+            <p className="mt-4 text-xs text-muted-foreground">
+              Sample resources: <code className="rounded bg-muted px-1 py-0.5 font-mono">data://chart-card/sample-aapl-ohlcv</code>,{" "}
+              <code className="rounded bg-muted px-1 py-0.5 font-mono">data://chart-card/sample-aapl-info</code>,{" "}
+              <code className="rounded bg-muted px-1 py-0.5 font-mono">data://chart-card/sample-option-chain</code>
+            </p>
+          </div>
+        </section>
+
         <Separator />
 
         <SetupInstructions endpointUrl={endpointUrl} />
@@ -67,15 +107,15 @@ export default async function Home() {
       <footer className="border-t border-border">
         <div className="mx-auto flex w-full max-w-2xl items-center justify-between px-4 py-4 text-xs text-muted-foreground">
           <span>
-            Adapted from{" "}
-            <a
-              href="https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-server-react"
-              className="underline underline-offset-2 hover:text-foreground"
-              target="_blank"
-              rel="noreferrer"
-            >
-              ext-apps/basic-server-react
-            </a>
+            <span className="inline-flex items-center gap-1">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
+              show-hello-card
+            </span>
+            {" / "}
+            <span className="inline-flex items-center gap-1">
+              <span className="size-1.5 rounded-full bg-blue-500" />
+              show-chart-card
+            </span>
           </span>
           <span className="font-mono">/api/mcp/mcp</span>
         </div>

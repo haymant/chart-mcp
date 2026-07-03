@@ -11,6 +11,18 @@
 @source "../components/hello-card.tsx";
 @source "../components/ui/card.tsx";
 @source "../components/ui/badge.tsx";
+@source "../components/CardShell.tsx";
+@source "../components/DataTable.tsx";
+@source "../components/ChartView.tsx";
+@source "../components/FilterDialog.tsx";
+@source "../components/ViewEditDialog.tsx";
+@source "../components/ToolbarIcons.tsx";
+@source "../components/charts/CandlestickChart.tsx";
+@source "../components/charts/LineChart.tsx";
+@source "../components/charts/BarChart.tsx";
+@source "../components/charts/PieChart.tsx";
+@source "../components/charts/HistogramChart.tsx";
+@source "../components/charts/HeatmapChart.tsx";
 
 @custom-variant dark (&:is(.dark *));
 
