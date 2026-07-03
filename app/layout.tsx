@@ -10,9 +10,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Hello World MCP App',
+  title: 'Chart MCP App',
   description:
-    'A shadcn/ui styled MCP App (Model Context Protocol ext-apps) served from Next.js — add it to Claude, Grok, or any MCP-Apps-capable host.',
+    'An interactive data visualization MCP App with TanStack Table and ECharts (candlestick, line, bar, pie, histogram, heatmap). Accepts yf-mcp compatible input. Served from Next.js over Streamable HTTP.',
   generator: 'v0.app',
   icons: {
     icon: [

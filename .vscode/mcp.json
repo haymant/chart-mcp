@@ -3,7 +3,14 @@
 		"chart-mcp": {
 			"url": "http://localhost:3000/api/mcp/mcp",
 			"type": "http"
-		}
+		},
+		"MotherDuck (local, r/w)": {
+      "command": "uvx",
+      "args": ["mcp-server-motherduck", "--db-path", "md:", "--read-write"],
+      "env": {
+        "motherduck_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRldkBsaXpoYW8ubmV0IiwibWRSZWdpb24iOiJhd3MtdXMtZWFzdC0xIiwic2Vzc2lvbiI6ImRldi5saXpoYW8ubmV0IiwicGF0IjoiYXlONVFzNDgzQnJWM1hWTHB4TzYxRzdzOHF2ZDQ4WVR3VnZCTFZjekhQVSIsInVzZXJJZCI6IjU0NmNkMzYwLTg4OGYtNDc5MC04OTI0LWNlZjc0OTFhMGZiMCIsImlzcyI6Im1kX3BhdCIsInJlYWRPbmx5IjpmYWxzZSwidG9rZW5UeXBlIjoicmVhZF93cml0ZSIsImlhdCI6MTc4MzA3NjM4MH0.7N-cJRaN7GFK2H3oy1EaQRVl6kgniATIs3DOGtPH5MI"
+      }
+    }
 	},
 	"inputs": []
 }

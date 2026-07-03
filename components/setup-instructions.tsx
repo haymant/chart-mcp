@@ -27,12 +27,22 @@ export function SetupInstructions({ endpointUrl }: SetupInstructionsProps) {
         </h2>
         <p className="text-sm leading-relaxed text-muted-foreground">
           This app is a remote MCP server over Streamable HTTP. Add the
-          endpoint below to any MCP-Apps-capable host, then ask it to run the{" "}
-          <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
-            show-hello-card
-          </code>{" "}
-          tool.
+          endpoint below to any MCP-Apps-capable host, then try:
         </p>
+        <ul className="list-disc pl-4 text-sm leading-relaxed text-muted-foreground">
+          <li>
+            <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
+              show-hello-card
+            </code>{" "}
+            — original Hello World demo card
+          </li>
+          <li>
+            <code className="rounded bg-muted px-1 py-0.5 font-mono text-xs">
+              show-chart-card
+            </code>{" "}
+            — interactive data card with Table (TanStack) and ECharts (candlestick, line, bar, pie, histogram, heatmap)
+          </li>
+        </ul>
       </div>
 
       <CodeBlock label="MCP endpoint (Streamable HTTP)" code={endpointUrl} />
