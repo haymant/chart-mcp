@@ -20,7 +20,30 @@ import { MCP_APP_HTML } from "@/lib/generated/mcp-app-html"
 // Two-part registration: tool + resource, tied together by the resource URI.
 const RESOURCE_URI = "ui://hello-world/mcp-app.html"
 
-const handler = createMcpHandler(
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+  "Access-Control-Allow-Headers": "*",
+  "Access-Control-Max-Age": "86400",
+}
+
+function handleOptions(): Response {
+  return new Response(null, { status: 204, headers: CORS_HEADERS })
+}
+
+async function addCorsHeaders(response: Response): Promise<Response> {
+  const newHeaders = new Headers(response.headers)
+  for (const [key, value] of Object.entries(CORS_HEADERS)) {
+    newHeaders.set(key, value)
+  }
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: newHeaders,
+  })
+}
+
+const mcpHandler = createMcpHandler(
   (server) => {
     // Register a tool with UI metadata. When the host calls this tool, it
     // reads `_meta.ui.resourceUri` to know which resource to fetch and render
@@ -68,4 +91,9 @@ const handler = createMcpHandler(
   },
 )
 
-export { handler as GET, handler as POST, handler as DELETE }
+const handler = async (req: Request): Promise<Response> => {
+  if (req.method === "OPTIONS") return handleOptions()
+  return addCorsHeaders(await mcpHandler(req))
+}
+
+export { handler as GET, handler as POST, handler as OPTIONS, handler as DELETE }

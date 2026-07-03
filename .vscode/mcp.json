@@ -1,0 +1,9 @@
+{
+	"servers": {
+		"chart-mcp": {
+			"url": "http://localhost:3000/api/mcp/mcp",
+			"type": "http"
+		}
+	},
+	"inputs": []
+}
